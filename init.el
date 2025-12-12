@@ -55,6 +55,7 @@
 ;; Ripped from the Vertico README
 ;; `orderless` provides fuzzy-style completions that are much more flexible.
 (use-package orderless
+  :ensure t
   :custom
   ;; Configure a custom style dispatcher (see the Consult wiki)
   ;; (orderless-style-dispatchers '(+orderless-consult-dispatch orderless-affix-dispatch))
