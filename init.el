@@ -2,20 +2,18 @@
 ;; folder added to path. So we have to add it in order to get access to tools
 ;; rg and fd.
 (add-to-list 'exec-path "/opt/homebrew/bin")
+(add-to-list 'exec-path "~/go/bin")
 (setq custom-file "~/.emacs.d/custom.el")
 (load custom-file t)
 
+(require 'package)
+(add-to-list 'package-archives
+             '("melpa" . "https://melpa.org/packages/") t)
+
 (tool-bar-mode 0)
 (setq inhibit-startup-screen 1)
-; Save backup files to a different place, taken from:
-; https://stackoverflow.com/questions/2680389/how-to-remove-all-files-ending-with-made-by-emacs
-(setq backup-directory-alist '(("." . "~/.emacs.d/backup"))
-  backup-by-copying t    ; Don't delink hardlinks
-  version-control t      ; Use version numbers on backups
-  delete-old-versions t  ; Automatically delete excess backups
-  kept-new-versions 20   ; how many of the newest versions to keep
-  kept-old-versions 5    ; and how many of the old
-)
+; No backup files. This is what version control is for.
+(setq make-backup-files nil)
 
 (global-display-line-numbers-mode 1)
 (setq display-line-numbers-type 'relative)
@@ -23,11 +21,28 @@
 (which-key-mode)
 
 (add-to-list 'default-frame-alist
-             '(font . "Iosevka-15"))
+             '(font . "Iosevka Nerd Font-15"))
 
-(use-package gruvbox-theme
-  :ensure t)
-  
+
+(use-package doom-themes
+  :ensure t
+  :custom
+  ;; Global settings (defaults)
+  (doom-themes-enable-bold t)   ; if nil, bold is universally disabled
+  (doom-themes-enable-italic t) ; if nil, italics is universally disabled
+  :config
+  (load-theme 'doom-flatwhite t)
+  ;; Enable flashing mode-line on errors
+  (doom-themes-visual-bell-config)
+  ;; Corrects (and improves) org-mode's native fontification.
+  (doom-themes-org-config))
+
+;; Run M-x nerd-icons-install-fonts
+;; to install the necessary icon font
+(use-package doom-modeline
+  :ensure t
+  :hook (after-init . doom-modeline-mode))
+
 
 (setq treesit-extra-load-path (list "~/.emacs.d/treesit/dist"))
 (use-package treesit)
@@ -45,6 +60,12 @@
   :ensure t
   :init
   (vertico-mode))
+
+(use-package vertico-buffer
+  :after vertico
+  :ensure nil
+  :init
+  (vertico-buffer-mode))
 
 ;; Persist history across sessions because Vertico sorts by history pos.
 ;; savehist is part of Emacs
@@ -77,11 +98,19 @@
   :config
   (recentf-mode))
 
+(use-package corfu
+  :ensure t
+  :init
+  (global-corfu-mode))
+
+
 ;; Languages
 (use-package markdown-mode
   :ensure t
   :config
   (outline-minor-mode))
+
+(load "~/.emacs.d/go.el")
 
 ;; BINDINGS
 (evil-set-leader 'normal (kbd "SPC"))
