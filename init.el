@@ -103,6 +103,20 @@
   :init
   (global-corfu-mode))
 
+(use-package yasnippet
+  :ensure t
+  :init
+  (yas-global-mode)
+  ;; Alternately:
+  ;; (yas-reload-all)
+  ;; (add-hook 'prog-mode-hook #'yas-minor-mode)
+  ;; ... for each prog-mode you want snippets in
+  :config
+  ;; The default snippet directory is gitignored so that proprietary material
+  ;; is not shared in version control.
+  ;; snippets.share is for innocuous snippets that are fine being public
+  (setq yas-snippet-dirs '("~/.emacs.d/snippets" "~/.emacs.d/snippets.share")))
+
 
 ;; Languages
 (use-package markdown-mode
