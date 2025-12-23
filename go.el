@@ -15,3 +15,4 @@
 (add-hook 'project-find-functions #'project-find-go-module)
 (add-hook 'go-ts-mode-hook 'eglot-ensure)
 (add-hook 'go-ts-mode-hook 'config-indentation)
+(add-hook 'go-ts-mode-hook 'outline-minor-mode)
