@@ -3,6 +3,9 @@
 ;; rg and fd.
 (add-to-list 'exec-path "/opt/homebrew/bin")
 (add-to-list 'exec-path "~/go/bin")
+;; I don't really like this... But it gets language servers working if
+;; Ive installed them in the relevant virtual env.
+(add-to-list 'exec-path "/Users/jseiler/.pyenv/shims")
 
 (require 'package)
 (add-to-list 'package-archives
@@ -63,10 +66,12 @@
 ;; Substantial Functional Changes / Packages
 ;;
 
+;; https://jeffkreeftmeijer.com/emacs-evil-org-tab/
 (use-package evil
   :ensure t
   :init
-  (evil-mode))
+  (evil-mode)
+  (setq evil-want-C-i-jump nil))
 
 ;; https://github.com/minad/vertico
 ;; has more config examples but I want to keep it extremely simple to start
@@ -138,19 +143,36 @@
 ;; Languages
 ;;
 
+(setq org-indent-mode 1)
+(setq org-startup-with-inline-images 1)
+(setq org-agenda-files '("~/org"))
+(setq org-link-abbrev-list '(
+			    ("n" . "~/org/%s")
+			    ("r" . "~/Repos/%s")
+			    ))
+;; (org-mode)
+
 (use-package markdown-mode
   :ensure t
   :config
   (outline-minor-mode))
 
 (load "~/.emacs.d/go.el")
+(load "~/.emacs.d/python.el")
 
 ;;
 ;; Global Bindings
 ;;
+
+;; https://github.com/emacs-evil/evil/issues/1604
+;; Disables particular Evil bindings that conflict with org mode.
+(with-eval-after-load 'evil-maps (define-key evil-motion-state-map (kbd "TAB") nil))
 
 (evil-set-leader 'normal (kbd "SPC"))
 (evil-define-key 'normal 'global (kbd "<leader>ff") 'consult-fd)
 (evil-define-key 'normal 'global (kbd "<leader>fg") 'consult-ripgrep)
 (evil-define-key 'normal 'global (kbd "<leader>fb") 'consult-buffer)
 (global-set-key (kbd "M-o") 'ace-window)
+(global-set-key (kbd "C-c l") #'org-store-link)
+(global-set-key (kbd "C-c a") #'org-agenda)
+(global-set-key (kbd "C-c c") #'org-capture)
