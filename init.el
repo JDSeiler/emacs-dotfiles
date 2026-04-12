@@ -6,6 +6,7 @@
 ;; I don't really like this... But it gets language servers working if
 ;; Ive installed them in the relevant virtual env.
 (add-to-list 'exec-path "/Users/jseiler/.pyenv/shims")
+(add-to-list 'exec-path "/Users/jds/Library/Application\ Support/Coursier/bin")
 
 (require 'package)
 (add-to-list 'package-archives
