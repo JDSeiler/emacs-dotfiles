@@ -12,6 +12,7 @@
 (defun config-indentation ()
   (setq tab-width 8))
 
+(add-to-list 'major-mode-remap-alist '(go-mode . go-ts-mode))
 (add-hook 'project-find-functions #'project-find-go-module)
 (add-hook 'go-ts-mode-hook 'eglot-ensure)
 (add-hook 'go-ts-mode-hook 'config-indentation)

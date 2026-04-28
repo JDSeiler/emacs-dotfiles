@@ -140,18 +140,43 @@
   ;; snippets.share is for innocuous snippets that are fine being public
   (setq yas-snippet-dirs '("~/.emacs.d/snippets" "~/.emacs.d/snippets.share")))
 
+
+;; https://github.com/alexluigit/dirvish/blob/main/docs/CUSTOMIZING.org#Sample-config
+;; For cool stuff you can do
+(use-package dirvish
+             :ensure t
+	     :init
+             (dirvish-override-dired-mode)
+             :config
+	     ;; brew install coreutils
+	     ;; to install GNU ls
+	     (setq insert-directory-program "gls"))
+
 ;;
 ;; Languages
 ;;
 
-(setq org-indent-mode 1)
+(add-hook 'org-mode-hook 'org-indent-mode)
 (setq org-startup-with-inline-images 1)
 (setq org-agenda-files '("~/org"))
 (setq org-link-abbrev-list '(
 			    ("n" . "~/org/%s")
 			    ("r" . "~/Repos/%s")
 			    ))
-;; (org-mode)
+;; Certain status updates are logged with a timestamp.
+;; This puts them in a drawer called LOGBOOK
+(setq org-log-into-drawer t)
+(setq org-capture-templates
+      '(("t" "Todo" entry (file+headline "~/org/todo.org" "Inbox")
+         "* TODO %?\n  %i\n  %a")
+        ))
+;; Puts a special timestamp (same line that deadlines and schedules go) for when items are completed.
+(setq org-log-done 'time)
+;; Removes items from the agenda view if they have a deadline and are marked
+;; as done. Having completed items on the agenda view makes it difficult
+;; for me to see what I have left.
+(setq org-agenda-skip-deadline-if-done t)
+
 
 (use-package markdown-mode
   :ensure t

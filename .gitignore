@@ -5,4 +5,7 @@ recentf
 treesit/
 snippets/
 elpa/
+share/
+transient/
+bookmarks
 projects
