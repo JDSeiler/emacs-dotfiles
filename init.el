@@ -183,9 +183,15 @@
 ;; This puts them in a drawer called LOGBOOK
 (setq org-log-into-drawer t)
 (setq org-capture-templates
-      '(("t" "Todo" entry (file+headline "~/org/todo.org" "Inbox")
+      '(
+	("t" "Todo"
+	 entry (file+headline "~/org/todo.org" "Inbox")
          "* TODO %?\n  %i\n  %a")
-        ))
+	("j" "Journal Entry"
+	 entry (file+datetree "~/org/journal.org")
+	 "* %?"
+	 :empty-lines 1)
+	))
 ;; Puts a special timestamp (same line that deadlines and schedules go) for when items are completed.
 (setq org-log-done 'time)
 ;; Removes items from the agenda view if they have a deadline and are marked
