@@ -3,6 +3,7 @@
 ;; rg and fd.
 (add-to-list 'exec-path "/opt/homebrew/bin")
 (add-to-list 'exec-path "~/go/bin")
+(add-to-list 'exec-path "/Users/jds/.ghcup/bin")
 ;; I don't really like this... But it gets language servers working if
 ;; Ive installed them in the relevant virtual env.
 (add-to-list 'exec-path "/Users/jseiler/.pyenv/shims")
@@ -36,6 +37,21 @@
 (add-to-list 'default-frame-alist
              '(font . "Iosevka Nerd Font-15"))
 
+;; 
+;; PATH
+;;
+
+;; https://github.com/purcell/exec-path-from-shell
+(use-package exec-path-from-shell
+             :ensure t)
+;; MacOS is frustrating because when you launch a GUI window it doesn't
+;; inherit most of the environment variables that you get when running
+;; from a shell. You have to shim them in... This makes getting language
+;; servers and other tools running a huge pain. `exec-path-from-shell`
+;; handles this for us.
+(when (memq window-system '(mac ns x))
+  (exec-path-from-shell-initialize))
+
 ;;
 ;; Theme and Syntax Highlighting
 ;;
@@ -47,7 +63,7 @@
   (doom-themes-enable-bold t)   ; if nil, bold is universally disabled
   (doom-themes-enable-italic t) ; if nil, italics is universally disabled
   :config
-  (load-theme 'doom-flatwhite t)
+  (load-theme 'doom-bluloco-light t)
   ;; Enable flashing mode-line on errors
   (doom-themes-visual-bell-config)
   ;; Corrects (and improves) org-mode's native fontification.
@@ -185,6 +201,7 @@
 
 (load "~/.emacs.d/go.el")
 (load "~/.emacs.d/python.el")
+(load "~/.emacs.d/clojure.el")
 
 ;;
 ;; Global Bindings
